@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 
 mongoose.set('strictQuery', false);
 
-const uri = 'mongodb://ut_user:ut_password@mongo:27017/utkrusht?authSource=utkrusht';
+const uri = 'mongodb://ut_user:ut_password  @64.227.178.86:27017/utkrusht?authSource=utkrusht';
 
 async function connect() {
   try {

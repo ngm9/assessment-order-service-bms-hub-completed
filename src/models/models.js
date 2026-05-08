@@ -29,6 +29,9 @@ const OrderSchema = new Schema(
   }
 );
 
+OrderSchema.index({ status: 1, createdAt: 1 });
+OrderSchema.index({ userId: 1, createdAt: 1 });
+
 const OrderProcessingLogSchema = new Schema(
   {
     orderId: { type: String, required: true },
@@ -41,6 +44,8 @@ const OrderProcessingLogSchema = new Schema(
     collection: 'order_processing_logs'
   }
 );
+
+OrderProcessingLogSchema.index({ orderId: 1, createdAt: 1 });
 
 const Order = mongoose.model('Order', OrderSchema);
 const OrderProcessingLog = mongoose.model('OrderProcessingLog', OrderProcessingLogSchema);
